@@ -1,0 +1,17 @@
+[theme]
+primaryColor = "#4f46e5"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f4f6"
+textColor = "#1f2937"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+# Show the app name in the browser tab and remove the default footer noise.
+# hideTopBar = "Always"
+
+[server]
+headless = false
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,32 @@
+/* Chat history in the sidebar. */
+.st-key-chat-history { gap: 0.15rem; }
+.st-key-chat-history [data-testid="stCaptionContainer"] {
+    margin-top: 0.9rem;
+    font-weight: 600;
+}
+/* Titles read as a list: left-aligned, one line, cut off with "…". */
+.st-key-chat-history [class*="st-key-chat-row-"] > [data-testid="stElementContainer"]:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.st-key-chat-history [class*="st-key-chat-row-"] button[data-testid^="stBaseButton"] {
+    min-height: 2.1rem;
+    padding: 0.2rem 0.5rem;
+    justify-content: flex-start;
+}
+.st-key-chat-history [class*="st-key-chat-row-"] button[data-testid^="stBaseButton"] div,
+.st-key-chat-history [class*="st-key-chat-row-"] button[data-testid^="stBaseButton"] span {
+    justify-content: flex-start;
+    min-width: 0;
+    max-width: 100%;
+}
+.st-key-chat-history [class*="st-key-chat-row-"] button p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+/* Only show a row's ⋯ menu button on hover (or while it's the open chat). */
+.st-key-chat-history [class*="st-key-chat-row-"] [data-testid="stPopover"] { opacity: 0; }
+.st-key-chat-history [class*="st-key-chat-row-"]:hover [data-testid="stPopover"],
+.st-key-chat-history [class*="st-key-chat-row-"]:focus-within [data-testid="stPopover"] { opacity: 1; }

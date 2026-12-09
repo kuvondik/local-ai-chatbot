@@ -1,0 +1,81 @@
+/* A touch more breathing room inside chat bubbles. */
+[data-testid="stChatMessage"] { padding: 0.35rem 1rem; }
+
+/* "Thinking…" indicator shown until the first words of a reply arrive. */
+.thinking {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.2rem 0;
+}
+/* Light sweeping across the label text. */
+.thinking-label {
+    font-weight: 500;
+    color: transparent;
+    background: linear-gradient(
+        90deg,
+        #9ca3af 0%, #9ca3af 40%,
+        #4f46e5 50%,
+        #9ca3af 60%, #9ca3af 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: thinking-shimmer 1.8s linear infinite;
+}
+/* Three bouncing dots. */
+.thinking-dots i {
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-right: 0.2rem;
+    border-radius: 50%;
+    background-color: #4f46e5;
+    opacity: 0.3;
+    animation: thinking-bounce 1.2s ease-in-out infinite;
+}
+.thinking-dots i:nth-child(2) { animation-delay: 0.15s; }
+.thinking-dots i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes thinking-shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+}
+@keyframes thinking-bounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.3; }
+    40% { transform: translateY(-0.3rem); opacity: 1; }
+}
+
+/* Respect the OS "reduce motion" setting: show a static indicator instead. */
+@media (prefers-reduced-motion: reduce) {
+    .thinking-label { animation: none; color: #6b7280; background: none; }
+    .thinking-dots i { animation: none; opacity: 0.6; }
+}
+
+/* Model picker inside the message box: the box gets extra room at the
+   bottom and the picker sits in that space, bottom-left. */
+.st-key-composer { position: relative; }
+.st-key-composer [data-testid="stChatInput"] > div { padding-bottom: 2.6rem; }
+.st-key-composer .st-key-model {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.45rem;
+    z-index: 2;
+}
+/* Compact, borderless picker that blends into the message box. */
+.st-key-model [role="group"] {
+    height: 2rem;
+    min-height: 2rem;
+    background-color: transparent;
+    border-color: transparent;
+    border-radius: 0.5rem;
+}
+.st-key-model [role="group"]:hover { background-color: rgba(79, 70, 229, 0.08); }
+.st-key-model input,
+.st-key-model [role="group"] button { height: 100%; font-size: 0.85rem; }
+/* Send button bottom-right, level with the picker. */
+.st-key-composer [data-testid="stChatInputSubmitButton"] {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.55rem;
+}

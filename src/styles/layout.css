@@ -1,0 +1,27 @@
+/* Center the app content and cap its width for a chat-like feel. */
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 5.5rem;
+    max-width: 900px;
+}
+/* Match the bottom bar (model picker + message box) to the same width. */
+[data-testid="stBottomBlockContainer"] { max-width: 900px; }
+
+/* A subtle accent scrollbar so long conversations stay tidy. */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb {
+    background-color: rgba(79, 70, 229, 0.35);
+    border-radius: 8px;
+}
+
+/* Hide the default "Made with Streamlit" footer for a cleaner look. */
+footer { visibility: hidden; }
+
+/* Clear / Settings buttons pinned to the top-right corner, over Streamlit's header bar. */
+.st-key-top-actions {
+    position: fixed;
+    top: 0.75rem;
+    right: 1.25rem;
+    width: auto;
+    z-index: 999991;
+}
