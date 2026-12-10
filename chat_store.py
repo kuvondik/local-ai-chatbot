@@ -1,8 +1,3 @@
-"""Saved conversations: one JSON file per chat in a local folder.
-
-The folder is ``CHATBOT_CHATS_DIR`` (default: ``outputs/chats/`` in the project root).
-"""
-
 from __future__ import annotations
 
 import json
@@ -10,7 +5,7 @@ import os
 import re
 import uuid
 from dataclasses import asdict, dataclass, field
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Literal, TypedDict
 
@@ -26,7 +21,7 @@ class ChatMessage(TypedDict):
 
 
 def now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 def make_title(text: str) -> str:

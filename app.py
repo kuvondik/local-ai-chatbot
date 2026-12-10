@@ -7,6 +7,8 @@ import urllib.request
 from collections.abc import Iterable, Iterator
 from string import Template
 
+import httpx
+import ollama
 import streamlit as st
 from langchain_core.messages import (
     AIMessage,
@@ -18,14 +20,20 @@ from langchain_core.messages import (
 from langchain_ollama import ChatOllama
 from streamlit.delta_generator import DeltaGenerator
 
-from chat_store import ChatMessage, ChatStore, group_by_date, make_title, now_iso
-from config import SRC_DIR, Settings
+from chat_store import (
+    ChatMessage,
+    ChatStore,
+    group_by_date,
+    make_title,
+    now_iso,
+)
+from config import ROOT_DIR, Settings
 
 settings = Settings()
 store = ChatStore(settings.chats_dir)
 
-TEMPLATES_DIR = SRC_DIR / "templates"
-STYLES_DIR = SRC_DIR / "styles"
+TEMPLATES_DIR = ROOT_DIR / "templates"
+STYLES_DIR = ROOT_DIR / "styles"
 STYLESHEETS = ("layout.css", "chat.css", "header.css", "history.css")
 
 
@@ -61,7 +69,9 @@ def list_available_models(ollama_url: str, timeout: float, fallback: str) -> lis
         with urllib.request.urlopen(f"{ollama_url}/api/tags", timeout=timeout) as resp:
             payload = json.loads(resp.read())
         models = [m["name"] for m in payload.get("models", [])]
-    except Exception:  # best-effort probe: any failure falls back to the default
+    # Unreachable server (OSError), bad JSON (ValueError) or an unexpected
+    # payload shape: fall back to the default instead of failing the page.
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return [fallback]
     return models or [fallback]
 
@@ -397,7 +407,9 @@ def stream_reply(messages: list[ChatMessage]) -> str:
             response = st.write_stream(
                 text_with_indicator(llm.stream(llm_messages), indicator)
             )
-        except Exception as exc:  # surface any runtime/LLM error gracefully
+        # Ollama errors (e.g. model not found) and network failures are shown
+        # in the chat; bugs in the app itself still raise normally.
+        except (ollama.ResponseError, httpx.HTTPError, OSError) as exc:
             indicator.empty()
             st.error(
                 render_template("model_error.md", model=st.session_state.model, error=exc)

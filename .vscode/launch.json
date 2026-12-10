@@ -5,11 +5,11 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Streamlit: ai_chatbot.py",
+            "name": "Streamlit: ai_chatbot",
             "type": "debugpy",
             "request": "launch",
             "module": "streamlit",
-            "args": ["run", "./src/ai_chatbot.py", "--server.port", "8501"],
+            "args": ["run", "app.py", "--server.port", "8501"],
             "console": "integratedTerminal",
             "justMyCode": true
         }

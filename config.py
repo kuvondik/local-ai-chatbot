@@ -1,11 +1,3 @@
-"""App configuration, read from environment variables and the ``.env`` file.
-
-Each setting comes from a ``CHATBOT_``-prefixed variable (e.g.
-``CHATBOT_DEFAULT_MODEL``). Real environment variables take precedence over
-values in ``.env``. Copy ``.env.example`` to ``.env`` to get started; only
-``CHATBOT_OLLAMA_URL`` and ``CHATBOT_CHATS_DIR`` are optional.
-"""
-
 import os
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
@@ -13,8 +5,7 @@ from urllib.parse import urlsplit, urlunsplit
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-SRC_DIR = Path(__file__).resolve().parent  # code, templates/, styles/
-ROOT_DIR = SRC_DIR.parent  # project root: .env, outputs/
+ROOT_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = ROOT_DIR / "outputs"
 DEFAULT_OLLAMA_PORT = 11434
 DEFAULT_OLLAMA_URL = f"http://localhost:{DEFAULT_OLLAMA_PORT}"

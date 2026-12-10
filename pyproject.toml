@@ -1,6 +1,8 @@
 [project]
-name = "langchain-chatbot"
+name = "local-ai-chatbot"
 version = "1.0"
+description = "A private Streamlit chat app for local Ollama models, built with LangChain."
+readme = "README.md"
 authors = [{ name = "Kuvondik Sayfiddinov", email = "work.kuvondik@outlook.com" }]
 requires-python = ">=3.14"
 dependencies = [
@@ -11,9 +13,18 @@ dependencies = [
     "streamlit>=1.68.0",
 ]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
 
-[tool.hatch.build.targets.wheel]
-packages = ["agent"]
+[tool.pytest]
+testpaths = ["tests"]
+# The app's modules live in the project root, not in a package.
+pythonpath = ["."]
+filterwarnings = [
+    # langsmith (pulled in by langchain) uses an asyncio API deprecated in
+    # Python 3.14+. Drop this once the locked langsmith version no longer warns.
+    "ignore:'asyncio.iscoroutinefunction' is deprecated:DeprecationWarning:langsmith",
+]
