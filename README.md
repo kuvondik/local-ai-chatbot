@@ -88,3 +88,7 @@ uv run pytest         # run the tests
 
 The tests don't need Ollama or a `.env` file: they replace Ollama with a fake
 and save chats to a temporary folder.
+
+## License
+
+[MIT](LICENSE)
